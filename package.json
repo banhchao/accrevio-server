@@ -1,0 +1,27 @@
+{
+  "name": "accrevio-books",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ACCREVIO_PASSWORD": {
+        "description": "The password for your books. Use 12 characters or more, and keep it in a password manager."
+      },
+      "DB": {
+        "description": "Where your books are kept."
+      },
+      "FILES": {
+        "description": "Where your receipt photos are kept."
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Accrevio on your own Cloudflare account. Cloudflare makes the database and the storage bucket the first time.
+name = "accrevio-books"
+main = "accrevio.js"
+no_bundle = true
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Once a day, clears old sign-in counters and the photos of deleted transactions.
+[triggers]
+crons = ["0 9 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "accrevio-books"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "accrevio-receipts"
+
+# Generous, because a new phone fetches its receipt photos through here. Wrong passwords have their own limit.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2001"
+
+  [ratelimits.simple]
+  limit = 300
+  period = 60
